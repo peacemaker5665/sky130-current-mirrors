@@ -1,0 +1,14 @@
+*ng_script
+set hcopydevtype = svg
+set hcopypscolor = 1
+
+dc vout 0 1.8 0.001
+
+let iout = -i(vout)
+let iref = -i(vdd)
+let ratio = iout/iref
+
+cd /foss/designs/current_mirror/plots/nmos_scaled
+
+hardcopy current_ratio.svg ratio
+

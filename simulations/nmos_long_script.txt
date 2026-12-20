@@ -1,0 +1,16 @@
+*ng_script
+set hcopydevtype = svg
+set hcopypscolor = 1
+
+dc vout 0 1.8 0.001
+
+let iout = -i(vout)
+let iref = -i(vdd)
+let iout_ua = iout*1e6
+let iref_ua = iref*1e6
+let error_pct = ((iout-iref)/iref)*100
+
+cd /foss/designs/current_mirror/plots/nmos_long
+
+hardcopy output_current.svg iout_ua iref_ua
+hardcopy current_error.svg error_pct
